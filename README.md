@@ -1,8 +1,14 @@
 # fullclone
 
-> Warning: this repo is not ready to be used and the README may be inaccurate.
-
 Simple CLI tool to clone repositories for GitHub or Forgejo accounts
+
+## Getting Started
+
+```sh
+go install github.com/paced/fullclone/cmd/fullclone@latest
+```
+
+Look in the releases for
 
 ## Why?
 

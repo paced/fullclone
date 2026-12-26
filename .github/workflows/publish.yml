@@ -1,0 +1,40 @@
+name: fullclone CD
+
+on:
+    push:
+        tags: ["v*.*.*"]
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-go@v7
+              with:
+                  go-version-file: go.mod
+            - run: go mod download
+            - run: go build ./...
+            - run: go vet ./...
+
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-go@v7
+              with:
+                  go-version-file: go.mod
+            - run: go mod download
+            - run: go test ./... -race -count=1
+
+    aliases:
+        needs: [build, test]
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v7
+            - name: move the major and minor tags onto this release
+              run: bash scripts/alias/tags.sh
