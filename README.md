@@ -8,7 +8,7 @@ Simple CLI tool to clone repositories for GitHub or Forgejo accounts
 go install github.com/paced/fullclone/cmd/fullclone@latest
 ```
 
-Look in the [releases](https://github.com/paced/fullclone/releases) for other rolling tags or
+Look in the [tags](https://github.com/paced/fullclone/tags) for other rolling tags or
 specific tags on which to pin.
 
 ## Why?
