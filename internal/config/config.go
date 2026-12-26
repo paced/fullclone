@@ -20,8 +20,12 @@ const (
 	configIndent              = "  "
 )
 
+func ResolvePath() (string, error) {
+	return path.ResolvePath(ConfigDirectoryName, ConfigFileName)
+}
+
 func Load() ([]account.Account, error) {
-	configPath, err := path.ResolvePath(ConfigDirectoryName, ConfigFileName)
+	configPath, err := ResolvePath()
 	if err != nil {
 		return nil, err
 	}
@@ -30,7 +34,7 @@ func Load() ([]account.Account, error) {
 }
 
 func Save(accounts []account.Account) error {
-	configPath, err := path.ResolvePath(ConfigDirectoryName, ConfigFileName)
+	configPath, err := ResolvePath()
 	if err != nil {
 		return err
 	}

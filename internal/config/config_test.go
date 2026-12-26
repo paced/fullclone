@@ -109,6 +109,27 @@ func TestLoadFile(test *testing.T) {
 	})
 }
 
+func TestResolvePath(test *testing.T) {
+	configDirectory, err := os.UserConfigDir()
+	if err != nil {
+		test.Skip(err)
+	}
+
+	expected := filepath.Join(
+		configDirectory,
+		ConfigDirectoryName,
+		ConfigFileName,
+	)
+	actual, err := ResolvePath()
+	if err != nil {
+		test.Fatal(err)
+	}
+
+	if actual != expected {
+		test.Errorf("got %q, want %q", actual, expected)
+	}
+}
+
 func createTestAccounts() []account.Account {
 	return []account.Account{
 		{
