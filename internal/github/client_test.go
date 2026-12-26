@@ -14,7 +14,7 @@ const (
 )
 
 func TestListRepositories(test *testing.T) {
-	test.Run("lists non-archived repositories across pages", func(subtest *testing.T) {
+	test.Run("lists repositories excluding archived and skipped", func(subtest *testing.T) {
 		var pages []string
 		server := httptest.NewServer(http.HandlerFunc(func(
 			writer http.ResponseWriter,
@@ -43,9 +43,14 @@ func TestListRepositories(test *testing.T) {
 			switch page {
 			case "1":
 				_, _ = writer.Write([]byte(
-					`[{"name":"active","full_name":"paced/active"},` +
+					`[{"name":"active","full_name":"paced/active",` +
+						`"topics":["go"]},` +
 						`{"name":"archived","full_name":"paced/archived",` +
-						`"archived":true}]`,
+						`"archived":true},` +
+						`{"name":"skipped","full_name":"paced/skipped",` +
+						`"topics":["skip"]},` +
+						`{"name":"skipped-full","full_name":"paced/skipped-full",` +
+						`"topics":["skip-fullclone"]}]`,
 				))
 			case "2":
 				_, _ = writer.Write([]byte(`[]`))

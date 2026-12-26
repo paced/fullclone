@@ -26,6 +26,9 @@ const (
 	firstPage      = 1
 	maxPages       = 1000
 	errorBodyLimit = 300
+
+	skipTopic          = "skip"
+	skipFullCloneTopic = "skip-fullclone"
 )
 
 type Client struct {
@@ -35,9 +38,10 @@ type Client struct {
 }
 
 type apiRepository struct {
-	Name       string `json:"name"`
-	FullName   string `json:"full_name"`
-	IsArchived bool   `json:"archived"`
+	Name       string   `json:"name"`
+	FullName   string   `json:"full_name"`
+	IsArchived bool     `json:"archived"`
+	Topics     []string `json:"topics"`
 }
 
 func New(baseURL, apiKey string) *Client {
@@ -146,7 +150,7 @@ func appendRepositories(
 	pageRepositories []apiRepository,
 ) []provider.Repository {
 	for _, repository := range pageRepositories {
-		if repository.IsArchived {
+		if repository.IsArchived || isSkippedByTopic(repository.Topics) {
 			continue
 		}
 
@@ -157,6 +161,16 @@ func appendRepositories(
 	}
 
 	return repositories
+}
+
+func isSkippedByTopic(topics []string) bool {
+	for _, topic := range topics {
+		if topic == skipTopic || topic == skipFullCloneTopic {
+			return true
+		}
+	}
+
+	return false
 }
 
 func formatErrorSnippet(responseBody []byte) string {

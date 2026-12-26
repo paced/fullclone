@@ -58,12 +58,11 @@ Your API key should be read-only; the tool only needs it to know about your priv
 
 Next, the CLI tool only has one other command: `fullclone run` which:
 
-1. Iterates all accounts on the config to retrieve all of the non-archived repositories by name.
+1. Iterates all accounts on the config to retrieve all of the non-archived repositories by name,
+   skipping any repository whose topics contain `skip` or `skip-fullclone`.
 2. Internally, combines entries with the same `user` config and checks for duplicated names. If
    there are, the duplicated names are prefixed with `gh-`/`fj-`. If there are still duplications,
    the user is appended too, e.g., `gh-paced-dotfiles`.
 3. Based on the expected names and their expected locations on disk, the tool checks if those
    directories already exist by name: no inspection of the repo or anything else.
-4. If the repo does not exist, it is cloned. If it does, it is skipped.
-
-That's about it.
+4. If the repo does not exist on disk, it is cloned. If it does, it is skipped.

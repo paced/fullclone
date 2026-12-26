@@ -46,7 +46,7 @@ func Build(
 			)
 		}
 
-		fmt.Fprintf(output, "  %d non-archived repositories\n", len(repositories))
+		fmt.Fprintf(output, "  %d eligible repositories\n", len(repositories))
 
 		for _, repository := range repositories {
 			plannedRepositories = append(
